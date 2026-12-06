@@ -50,31 +50,7 @@ Provides synchronous (`httpx.Client`) and asynchronous (`httpx.AsyncClient`) cli
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    UserApp["User Application / CLI"] -->|Instantiates| SyncClient["RxResumeClient"]
-    UserApp -->|Instantiates| AsyncClient["AsyncRxResumeClient"]
-
-    subgraph ServiceModules["Service Modules"]
-        SyncClient & AsyncClient --> System["system (/api/health)"]
-        SyncClient & AsyncClient --> Auth["auth"]
-        SyncClient & AsyncClient --> Resumes["resumes"]
-        SyncClient & AsyncClient --> CoverLetters["cover_letters"]
-        SyncClient & AsyncClient --> Documents["documents (trash)"]
-        SyncClient & AsyncClient --> CustomDomain["custom_domain"]
-        SyncClient & AsyncClient --> Applications["applications"]
-        SyncClient & AsyncClient --> Files["files"]
-        SyncClient & AsyncClient --> Career["career"]
-        SyncClient & AsyncClient --> Stats["statistics"]
-        SyncClient & AsyncClient --> Agent["agent"]
-        SyncClient & AsyncClient --> AIProviders["ai_providers"]
-        SyncClient & AsyncClient --> Flags["flags"]
-        SyncClient & AsyncClient --> AI["ai"]
-    end
-
-    System -->|GET /api/health| Backend["Reactive Resume v6.1.1 API Backend"]
-    Auth & Resumes & CoverLetters & Documents & CustomDomain & Applications & Files & Career & Stats & Agent & AIProviders & Flags & AI -->|HTTP/REST /api/openapi/| Backend
-```
+![Architecture](assets/architecture.svg)
 
 ---
 

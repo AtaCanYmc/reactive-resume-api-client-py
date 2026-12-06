@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Reactive Resume Python Client Architecture</title>
+  <desc id="arch-desc">Architecture diagram showing User Application / CLI instantiating RxResumeClient or AsyncRxResumeClient, routing through 14 Service Modules to the Reactive Resume v6.1.1 API Backend.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f5f5f5; }
+      .card { fill: #ffffff; stroke: #d4d7e0; stroke-width: 1.5; rx: 8; }
+      .card-accent { fill: #fff6f3; stroke: #bf4520; stroke-width: 1.8; rx: 8; }
+      .card-dark { fill: #2d3142; stroke: #2d3142; stroke-width: 1.5; rx: 8; }
+      .group-box { fill: #eceef3; stroke: #c8cdd8; stroke-width: 1.2; stroke-dasharray: 5 4; rx: 10; }
+      .pill { fill: #ffffff; stroke: #cfd4df; stroke-width: 1.2; rx: 6; }
+      .pill-accent { fill: #fff6f3; stroke: #bf4520; stroke-width: 1.2; rx: 6; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #2d3142; }
+      .title-white { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 500; fill: #5c6274; }
+      .sub-white { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: #d8dce6; }
+      .label { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 600; fill: #2d3142; }
+      .edge-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 600; fill: #5c6274; }
+      .line { stroke: #6b7280; stroke-width: 1.5; fill: none; }
+      .line-accent { stroke: #bf4520; stroke-width: 1.8; fill: none; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b7280" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#bf4520" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="880" height="460" rx="12" />
+
+  <!-- Top: User Application / CLI / MCP -->
+  <rect class="card" x="290" y="24" width="300" height="48" />
+  <text class="title" x="440" y="45" text-anchor="middle">User Application / CLI / FastMCP</text>
+  <text class="sub" x="440" y="61" text-anchor="middle">Python SDK · rxresume CLI · MCP Server</text>
+
+  <!-- Arrows from User App to Clients -->
+  <path class="line" d="M 380 72 L 260 112" marker-end="url(#arrow)" />
+  <path class="line-accent" d="M 500 72 L 620 112" marker-end="url(#arrow-accent)" />
+  <text class="edge-label" x="295" y="90" text-anchor="middle">Sync</text>
+  <text class="edge-label" x="585" y="90" text-anchor="middle" fill="#bf4520">Async</text>
+
+  <!-- Clients -->
+  <rect class="card" x="130" y="114" width="260" height="48" />
+  <text class="title" x="260" y="135" text-anchor="middle">RxResumeClient</text>
+  <text class="sub" x="260" y="151" text-anchor="middle">httpx.Client (x-api-key / Bearer)</text>
+
+  <rect class="card-accent" x="490" y="114" width="260" height="48" />
+  <text class="title" x="620" y="135" text-anchor="middle">AsyncRxResumeClient</text>
+  <text class="sub" x="620" y="151" text-anchor="middle">httpx.AsyncClient (x-api-key / Bearer)</text>
+
+  <!-- Arrows to Service Modules -->
+  <path class="line" d="M 260 162 L 260 192" marker-end="url(#arrow)" />
+  <path class="line-accent" d="M 620 162 L 620 192" marker-end="url(#arrow-accent)" />
+
+  <!-- Service Modules Group -->
+  <rect class="group-box" x="40" y="194" width="800" height="156" />
+  <text class="sub" x="56" y="213" font-weight="700">SERVICE MODULES (14)</text>
+
+  <!-- Row 1 (5 pills) -->
+  <rect class="pill-accent" x="56" y="224" width="144" height="32" />
+  <text class="label" x="128" y="244" text-anchor="middle">system (/api/health)</text>
+
+  <rect class="pill" x="212" y="224" width="144" height="32" />
+  <text class="label" x="284" y="244" text-anchor="middle">resumes</text>
+
+  <rect class="pill" x="368" y="224" width="144" height="32" />
+  <text class="label" x="440" y="244" text-anchor="middle">cover_letters</text>
+
+  <rect class="pill" x="524" y="224" width="144" height="32" />
+  <text class="label" x="596" y="244" text-anchor="middle">documents (trash)</text>
+
+  <rect class="pill" x="680" y="224" width="144" height="32" />
+  <text class="label" x="752" y="244" text-anchor="middle">applications</text>
+
+  <!-- Row 2 (5 pills) -->
+  <rect class="pill" x="56" y="266" width="144" height="32" />
+  <text class="label" x="128" y="286" text-anchor="middle">auth</text>
+
+  <rect class="pill" x="212" y="266" width="144" height="32" />
+  <text class="label" x="284" y="286" text-anchor="middle">career</text>
+
+  <rect class="pill" x="368" y="266" width="144" height="32" />
+  <text class="label" x="440" y="286" text-anchor="middle">custom_domain</text>
+
+  <rect class="pill" x="524" y="266" width="144" height="32" />
+  <text class="label" x="596" y="286" text-anchor="middle">files</text>
+
+  <rect class="pill" x="680" y="266" width="144" height="32" />
+  <text class="label" x="752" y="286" text-anchor="middle">statistics</text>
+
+  <!-- Row 3 (4 pills centered) -->
+  <rect class="pill" x="134" y="308" width="144" height="32" />
+  <text class="label" x="206" y="328" text-anchor="middle">agent</text>
+
+  <rect class="pill" x="290" y="308" width="144" height="32" />
+  <text class="label" x="362" y="328" text-anchor="middle">ai_providers</text>
+
+  <rect class="pill" x="446" y="308" width="144" height="32" />
+  <text class="label" x="518" y="328" text-anchor="middle">ai</text>
+
+  <rect class="pill" x="602" y="308" width="144" height="32" />
+  <text class="label" x="674" y="328" text-anchor="middle">flags</text>
+
+  <!-- Arrows to Backend -->
+  <path class="line-accent" d="M 260 350 L 260 388" marker-end="url(#arrow-accent)" />
+  <text class="edge-label" x="270" y="373" fill="#bf4520">GET /api/health</text>
+
+  <path class="line" d="M 540 350 L 540 388" marker-end="url(#arrow)" />
+  <text class="edge-label" x="550" y="373">HTTP/REST /api/openapi/*</text>
+
+  <!-- Bottom: Backend -->
+  <rect class="card-dark" x="160" y="390" width="560" height="50" />
+  <text class="title-white" x="440" y="412" text-anchor="middle">Reactive Resume v6.1.1 API Backend</text>
+  <text class="sub-white" x="440" y="429" text-anchor="middle">REST OpenAPI · Health · PDF/DOCX Export · AI &amp; Agent Endpoints</text>
+</svg>
