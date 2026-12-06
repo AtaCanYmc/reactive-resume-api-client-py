@@ -9,6 +9,8 @@ An unofficial, type-safe Python API client and command-line interface (CLI) for 
 
 Provides synchronous (`httpx.Client`) and asynchronous (`httpx.AsyncClient`) clients with Pydantic v2 schemas, typed exception handling, and a zero-dependency CLI.
 
+![Reactive Resume Python SDK CLI Demo](assets/demo.gif)
+
 ---
 
 ## Table of Contents
