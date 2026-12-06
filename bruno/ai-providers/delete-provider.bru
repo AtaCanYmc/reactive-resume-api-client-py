@@ -1,0 +1,17 @@
+meta {
+  name: Delete AI Provider
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{base_url}}/api/openapi/ai-providers/{{provider_id}}
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200 or 204", function() {
+    expect([200, 204]).to.include(res.getStatus());
+  });
+}

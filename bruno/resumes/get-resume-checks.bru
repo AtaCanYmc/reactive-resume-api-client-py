@@ -1,0 +1,17 @@
+meta {
+  name: Get Resume Checks
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{base_url}}/api/openapi/resumes/{{resume_id}}/checks
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

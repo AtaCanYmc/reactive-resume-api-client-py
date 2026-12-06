@@ -1,0 +1,17 @@
+meta {
+  name: Delete Resume
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{base_url}}/api/openapi/resumes/{{resume_id}}
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200 or 204", function() {
+    expect([200, 204]).to.include(res.getStatus());
+  });
+}

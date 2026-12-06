@@ -1,0 +1,17 @@
+meta {
+  name: Get Resume PDF
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base_url}}/api/openapi/resumes/{{resume_id}}/pdf
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Create Career Fact
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/api/openapi/career/facts
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "content": "Built a Python SDK for Reactive Resume"
+}
+}
+
+tests {
+  test("status is 200 or 201", function() {
+    expect([200, 201]).to.include(res.getStatus());
+  });
+  test("captures fact_id", function() {
+    const body = res.getBody();
+    if (body && body.id) {
+      bru.setEnvVar("fact_id", body.id);
+    }
+  });
+}

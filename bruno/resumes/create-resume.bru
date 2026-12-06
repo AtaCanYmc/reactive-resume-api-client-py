@@ -1,0 +1,30 @@
+meta {
+  name: Create Resume
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/openapi/resumes
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "title": "Bruno Test Resume",
+  "slug": "bruno-test-resume"
+}
+}
+
+tests {
+  test("status is 200 or 201", function() {
+    expect([200, 201]).to.include(res.getStatus());
+  });
+  test("captures resume_id", function() {
+    const body = res.getBody();
+    if (body && body.id) {
+      bru.setEnvVar("resume_id", body.id);
+    }
+  });
+}

@@ -1,0 +1,17 @@
+meta {
+  name: List Career Facts
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/api/openapi/career/facts
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

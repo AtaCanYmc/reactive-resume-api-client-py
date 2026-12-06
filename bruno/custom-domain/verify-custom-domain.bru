@@ -1,0 +1,17 @@
+meta {
+  name: Verify Custom Domain
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/openapi/custom-domain/verify
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

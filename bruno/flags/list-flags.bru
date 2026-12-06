@@ -1,0 +1,20 @@
+meta {
+  name: List Feature Flags
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/openapi/flags
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("response is object", function() {
+    expect(res.getBody()).to.be.an("object");
+  });
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Update Resume
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{base_url}}/api/openapi/resumes/{{resume_id}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "title": "Bruno Test Resume Updated"
+}
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

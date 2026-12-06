@@ -1,0 +1,17 @@
+meta {
+  name: Get User Statistics
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/openapi/statistics/users
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

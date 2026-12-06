@@ -1,0 +1,17 @@
+meta {
+  name: Get Custom Domain
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/openapi/custom-domain
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

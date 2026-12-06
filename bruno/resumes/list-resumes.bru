@@ -1,0 +1,21 @@
+meta {
+  name: List Resumes
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/openapi/resumes
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("response is array or object", function() {
+    const body = res.getBody();
+    expect(body).to.not.be.undefined;
+  });
+}

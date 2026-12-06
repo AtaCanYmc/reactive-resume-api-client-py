@@ -1,0 +1,23 @@
+meta {
+  name: Update Career Profile
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{base_url}}/api/openapi/career/profile
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "summary": "Updated via Bruno"
+}
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

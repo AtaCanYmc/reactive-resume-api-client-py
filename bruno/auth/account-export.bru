@@ -1,0 +1,17 @@
+meta {
+  name: Export Account Data
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/api/openapi/auth/account/export
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

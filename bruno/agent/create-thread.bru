@@ -1,0 +1,29 @@
+meta {
+  name: Create Agent Thread
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/openapi/agent/threads
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "title": "Bruno Test Thread"
+}
+}
+
+tests {
+  test("status is 200 or 201", function() {
+    expect([200, 201]).to.include(res.getStatus());
+  });
+  test("captures thread_id", function() {
+    const body = res.getBody();
+    if (body && body.id) {
+      bru.setEnvVar("thread_id", body.id);
+    }
+  });
+}

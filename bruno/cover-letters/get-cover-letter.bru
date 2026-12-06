@@ -1,0 +1,17 @@
+meta {
+  name: Get Cover Letter
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/api/openapi/cover-letters/{{letter_id}}
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
