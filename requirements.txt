@@ -32,7 +32,7 @@ Pygments==2.21.0
 pytest-asyncio==1.5.0
 pytest-cov==7.1.0
 pytest==9.2.0
-python-discovery==1.9.6
+python-discovery==1.9.9
 PyYAML==6.0.3
 respx==0.23.1
 rich==15.0.0
