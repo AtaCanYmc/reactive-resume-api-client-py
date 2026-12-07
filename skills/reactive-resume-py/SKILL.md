@@ -1,7 +1,7 @@
 ---
 name: reactive-resume-py
 description: "Use rxresume-python SDK (sync/async), rxresume CLI, and FastMCP server to manage Reactive Resume v6.1.1 resumes, cover letters, documents, applications, career facts, AI agents, and JSON Resume conversions."
-version: 0.8.0 # x-release-please-version
+version: 0.9.0 # x-release-please-version
 ---
 
 # reactive-resume-py
