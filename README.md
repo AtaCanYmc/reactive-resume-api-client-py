@@ -25,6 +25,7 @@ Provides synchronous (`httpx.Client`) and asynchronous (`httpx.AsyncClient`) cli
   - [Synchronous Client](#synchronous-client)
 - [Command-Line Interface (CLI)](#command-line-interface-cli)
 - [Model Context Protocol (MCP) Server](#model-context-protocol-mcp-server)
+- [Agent Skill](#agent-skill)
 - [JSON Resume Interoperability](#json-resume-interoperability)
 - [Real-Time Agent Streaming](#real-time-agent-streaming)
 - [Offline Testing (MockRxResumeClient)](#offline-testing-mockrxresumeclient)
@@ -288,6 +289,24 @@ Add the following to your `claude_desktop_config.json`:
 - **Tools (15)**: `check_health`, `list_resumes`, `get_resume`, `export_resume`, `get_resume_checks`, `match_job_description`, `list_cover_letters`, `create_cover_letter`, `list_job_applications`, `close_job_application`, `get_document_counts`, `trash_document`, `restore_document`, `list_career_facts`, `create_career_fact`.
 - **Resources**: `rxresume://health`, `rxresume://resumes/{resume_id}`.
 - **Prompts**: `tailor_resume_for_job`, `write_cover_letter_for_job`.
+
+---
+
+## Agent Skill
+
+The repository includes an agent skill for AI coding assistants (Claude Code, Cursor, Antigravity, Codex) covering all 14 Python SDK modules, the `rxresume` CLI, the 16 FastMCP tools, JSON Resume conversion helpers, and `MockRxResumeClient` testing.
+
+### Installation
+
+```bash
+# Install via skills CLI
+npx skills add AtaCanYmc/reactive-resume-api-client-py --skill reactive-resume-py
+```
+
+### Skill Files
+
+- [skills/reactive-resume-py/SKILL.md](skills/reactive-resume-py/SKILL.md): Core skill instructions, surface selection, CLI reference, FastMCP tools, SDK patterns, and security rules.
+- [skills/reactive-resume-py/references/api-modules.md](skills/reactive-resume-py/references/api-modules.md): Full method reference for all 14 sync and async API modules.
 
 ---
 
