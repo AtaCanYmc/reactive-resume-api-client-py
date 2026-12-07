@@ -88,6 +88,10 @@
         <ul class="nav-list">
           <li><a href="#cli" class="nav-link">CLI Reference (rxresume)</a></li>
           <li><a href="#mcp" class="nav-link">FastMCP Server <span class="nav-badge">AI</span></a></li>
+          <li><a href="#streaming" class="nav-link">Agent SSE Streaming</a></li>
+          <li><a href="#json-resume" class="nav-link">JSON Resume Interop</a></li>
+          <li><a href="#mock-testing" class="nav-link">Offline Mock Client</a></li>
+          <li><a href="#agent-skill" class="nav-link">Agent Skill</a></li>
           <li><a href="#error-handling" class="nav-link">Error Handling</a></li>
           <li><a href="#recipes" class="nav-link">Integration Recipes</a></li>
         </ul>
@@ -443,9 +447,19 @@ lanes = client.applications.get_lanes()</code></pre>
             </thead>
             <tbody>
               <tr>
+                <td><code>rxresume setup</code></td>
+                <td>Interactive setup wizard for CLI &amp; MCP</td>
+                <td><code>rxresume setup</code></td>
+              </tr>
+              <tr>
                 <td><code>rxresume health</code></td>
-                <td>Server & database health report</td>
+                <td>Server &amp; database health report</td>
                 <td><code>rxresume health</code></td>
+              </tr>
+              <tr>
+                <td><code>rxresume resumes batch-import</code></td>
+                <td>Mass import JSON Resume, Reactive Resume &amp; PDF files</td>
+                <td><code>rxresume resumes batch-import ./resumes --dry-run</code></td>
               </tr>
               <tr>
                 <td><code>rxresume resumes list</code></td>
@@ -494,7 +508,7 @@ lanes = client.applications.get_lanes()</code></pre>
           <p class="section-subtitle">Expose Reactive Resume tools directly to Claude, Cursor, and AI assistants.</p>
         </div>
 
-        <p>The SDK bundles a FastMCP server that turns Reactive Resume into a first-class AI capability suite with 15 tools, 2 prompt templates, and direct document resources.</p>
+        <p>The SDK bundles a FastMCP server that turns Reactive Resume into a first-class AI capability suite with 16 tools, 2 prompt templates, and direct document resources (<code>rxresume://health</code>, <code>rxresume://resumes/{resume_id}</code>).</p>
 
         <div class="code-block">
           <div class="code-header">
@@ -534,6 +548,85 @@ rxresume mcp --transport sse --port 8000</code></pre>
   }
 }</code></pre>
         </div>
+      </section>
+
+      <!-- Real-Time Agent Streaming Section -->
+      <section id="streaming" class="doc-section">
+        <div class="section-header">
+          <h2 class="section-title">Real-Time Agent SSE Streaming</h2>
+          <p class="section-subtitle">Consume Server-Sent Events (SSE) from the AI career assistant in sync or async Python.</p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span style="font-size: 0.8rem; font-weight: 600; color: #cbd5e1;">Python</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <pre><code>from reactive_resume import RxResumeClient
+
+with RxResumeClient(base_url="https://rxresu.me", api_key="your_api_key") as client:
+    for event in client.agent.resume_message_stream(thread_id="thread-xyz"):
+        print(f"[{event.event}] {event.data}")</code></pre>
+        </div>
+      </section>
+
+      <!-- JSON Resume Interoperability Section -->
+      <section id="json-resume" class="doc-section">
+        <div class="section-header">
+          <h2 class="section-title">JSON Resume Interoperability</h2>
+          <p class="section-subtitle">Validate and convert between Reactive Resume models and standard JSON Resume v1.0.0.</p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span style="font-size: 0.8rem; font-weight: 600; color: #cbd5e1;">Python</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <pre><code>from reactive_resume import RxResumeClient
+from reactive_resume.utils.json_resume import from_json_resume, to_json_resume, validate_json_resume
+
+with RxResumeClient(base_url="https://rxresu.me", api_key="your_api_key") as client:
+    json_resume_data = client.resumes.export_json_resume("resume-id")
+
+is_valid, errors = validate_json_resume(json_resume_data)
+import_payload = from_json_resume(json_resume_data)</code></pre>
+        </div>
+      </section>
+
+      <!-- Offline Mock Testing Section -->
+      <section id="mock-testing" class="doc-section">
+        <div class="section-header">
+          <h2 class="section-title">Offline Testing (MockRxResumeClient)</h2>
+          <p class="section-subtitle">In-memory stateful test doubles for unit tests and CI without a live server.</p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span style="font-size: 0.8rem; font-weight: 600; color: #cbd5e1;">Python</span>
+            <button class="copy-btn">Copy</button>
+          </div>
+          <pre><code>from reactive_resume.testing import MockRxResumeClient, AsyncMockRxResumeClient
+from reactive_resume.models import ResumeImportData
+
+with MockRxResumeClient() as client:
+    created = client.resumes.create(ResumeImportData(title="Dev Resume", slug="dev-resume"))
+    pdf_bytes = client.resumes.export(created.id, format="pdf")
+    assert b"%PDF" in pdf_bytes</code></pre>
+        </div>
+      </section>
+
+      <!-- Agent Skill Section -->
+      <section id="agent-skill" class="doc-section">
+        <div class="section-header">
+          <h2 class="section-title">Agent Skill</h2>
+          <p class="section-subtitle">Ready-to-use AI coding assistant skill for rxresume-python, CLI, and FastMCP.</p>
+        </div>
+
+        <p>
+          The repository includes a structured agent skill at
+          <a href="https://github.com/AtaCanYmc/reactive-resume-api-client-py/tree/main/skills/reactive-resume-py" target="_blank" rel="noopener"><code>skills/reactive-resume-py/SKILL.md</code></a>
+          with full 14-module API references in <code>references/api-modules.md</code>.
+        </p>
       </section>
 
       <!-- Error Handling Section -->
