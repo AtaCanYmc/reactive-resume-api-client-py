@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [commit-conventions](https://conventionalcommits.org) for commit guidelines.
 
+## [0.9.0](https://github.com/AtaCanYmc/reactive-resume-api-client-py/compare/v0.8.0...v0.9.0) (2026-12-07)
+
+
+### Features
+
+* add setup wizard and upgrade docs SEO and AI-SEO ([4896542](https://github.com/AtaCanYmc/reactive-resume-api-client-py/commit/48965420b8f44b50f00c254561b4c080e0031d9e))
+* upgrade docs, add reactive-resume-py skill, edge-case tests, and v0.8.0 web docs ([c7b4f90](https://github.com/AtaCanYmc/reactive-resume-api-client-py/commit/c7b4f9046662bf372839e5bd1a836e49a0e073e4))
+
+
+### Bug Fixes
+
+* **deps:** upgrade filelock to 4.3.3 to resolve Dependabot alert ([17b5de9](https://github.com/AtaCanYmc/reactive-resume-api-client-py/commit/17b5de9d37914a6b102a6484fd9e6985f57c3215))
+
+
+### Documentation
+
+* add agent skill documentation and installation instructions ([d73e5ff](https://github.com/AtaCanYmc/reactive-resume-api-client-py/commit/d73e5ffa650bcb04451329ad382e5cdf77c66157))
+* add VHS terminal demo GIF and tape scenario ([8bd21c6](https://github.com/AtaCanYmc/reactive-resume-api-client-py/commit/8bd21c658e934cb2fdeab0c71f037c255c87af8a))
+* replace mermaid architecture diagram with SVG ([1a7950f](https://github.com/AtaCanYmc/reactive-resume-api-client-py/commit/1a7950f60cca6f25d2446c7ca30ba9b793f40140))
+
 ## [0.8.0](https://github.com/AtaCanYmc/reactive-resume-api-client-py/compare/v0.7.0...v0.8.0) (2026-11-18)
 
 
