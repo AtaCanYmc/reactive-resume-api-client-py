@@ -18,7 +18,7 @@ except ImportError:
     FastMCP = Any  # type: ignore[misc,assignment]
     _HAS_FASTMCP = False
 
-from reactive_resume.cli.config import get_client
+from reactive_resume.cli.config import get_client, load_config, save_config
 from reactive_resume.core.client import RxResumeClient
 from reactive_resume.models import CoverLetterCreate
 
@@ -43,6 +43,29 @@ def create_mcp_server(
         return get_client(url=url, api_key=api_key, token=token, profile=profile)
 
     # --- TOOLS ---
+
+    @mcp.tool()
+    def setup_profile(
+        url: str = "https://rxresu.me",
+        api_key: str | None = None,
+        profile_name: str = "default",
+        verify: bool = True,
+    ) -> dict[str, Any]:
+        """Configure and save a Reactive Resume CLI/MCP profile, optionally verifying health."""
+        config = load_config()
+        profiles = config.setdefault("profiles", {})
+        profile_data = profiles.setdefault(profile_name, {})
+        profile_data["url"] = url
+        if api_key:
+            profile_data["api_key"] = api_key
+        config["current_profile"] = profile_name
+        save_config(config)
+
+        result: dict[str, Any] = {"saved": True, "profile": profile_name, "url": url}
+        if verify:
+            health = RxResumeClient(base_url=url, api_key=api_key).health()
+            result["health"] = health.model_dump()
+        return result
 
     @mcp.tool()
     def check_health() -> dict[str, Any]:

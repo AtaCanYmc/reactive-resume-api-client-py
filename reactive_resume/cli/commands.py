@@ -638,3 +638,49 @@ def handle_mcp(args: Any, _client: RxResumeClient) -> int:
     except ImportError:
         print("Error: FastMCP is not installed. Install with: pip install 'rxresume-python[mcp]'")
         return 1
+
+
+# ---------------------------------------------------------------------------
+# Setup Wizard
+# ---------------------------------------------------------------------------
+def handle_setup(args: Any, _client: RxResumeClient | None = None) -> int:
+    """Interactive setup wizard to configure profile, URL, API key, and verify connection."""
+    import getpass
+
+    non_interactive = getattr(args, "non_interactive", False)
+    config = load_config()
+    default_profile = getattr(args, "profile", None) or config.get("current_profile", "default")
+
+    if non_interactive:
+        profile = default_profile
+        url = getattr(args, "url", None) or "https://rxresu.me"
+        api_key = getattr(args, "api_key", None)
+    else:
+        print("Reactive Resume Setup Wizard")
+        print("-" * 32)
+        profile = input(f"Profile name [{default_profile}]: ").strip() or default_profile
+        default_url = getattr(args, "url", None) or "https://rxresu.me"
+        url = input(f"Server URL [{default_url}]: ").strip() or default_url
+        api_key = (
+            getattr(args, "api_key", None)
+            or getpass.getpass("API Key (leave blank to skip): ").strip()
+        )
+
+    profiles = config.setdefault("profiles", {})
+    profile_data = profiles.setdefault(profile, {})
+    profile_data["url"] = url
+    if api_key:
+        profile_data["api_key"] = api_key
+    config["current_profile"] = profile
+    save_config(config)
+    print(f"Saved profile '{profile}' to ~/.config/rxresume/config.json")
+
+    if not getattr(args, "skip_verify", False):
+        try:
+            client = RxResumeClient(base_url=url, api_key=api_key or None)
+            health = client.health()
+            print(f"Connection verified: status={health.status}, version={health.version}")
+        except ReactiveResumeError as err:
+            print(f"Warning: could not verify server health ({err})")
+
+    return 0

@@ -18,6 +18,7 @@ from .commands import (
     handle_health,
     handle_mcp,
     handle_resumes,
+    handle_setup,
     handle_stats,
 )
 from .config import get_client
@@ -53,6 +54,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_key.add_argument("key", help="API key")
     p_prof = config_sub.add_parser("use-profile", help="Switch active profile")
     p_prof.add_argument("name", help="Profile name")
+
+    # 1b. Setup Wizard
+    p_setup = subparsers.add_parser("setup", help="Interactive setup wizard for CLI and MCP")
+    p_setup.add_argument("--non-interactive", action="store_true", help="Run without prompts")
+    p_setup.add_argument("--skip-verify", action="store_true", help="Skip server health check")
 
     # 2. Resumes
     p_resumes = subparsers.add_parser("resumes", help="Resume management commands")
@@ -259,6 +265,9 @@ def main(argv: list[str] | None = None) -> int:
     # Config actions do not require an active API client
     if args.command == "config":
         return handle_config(args, None)  # type: ignore[arg-type]
+
+    if args.command == "setup":
+        return handle_setup(args, None)
 
     try:
         client = get_client(

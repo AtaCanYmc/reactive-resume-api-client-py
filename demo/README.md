@@ -11,7 +11,43 @@ This directory contains a sample Flask web application demonstrating how to inte
 - **Resume Inspection**: Displays detailed model attributes and PDF download URLs (`/resumes/<id>`).
 - **Resume Import**: Form interface for importing new candidate profiles (`/import`).
 
-## Quick Start
+## Quick Start (Docker)
+
+### Using Docker Compose (Recommended)
+
+1. Build and run the containerized demo:
+
+   ```bash
+   export RX_RESUME_URL="https://rxresu.me"
+   export RX_RESUME_API_KEY="your_api_key_here"
+   docker compose -f demo/docker-compose.yml up --build
+   ```
+
+2. Open your browser at `http://localhost:5000`.
+
+### Using Docker Directly
+
+```bash
+docker build -t rxresume-flask-demo -f demo/Dockerfile .
+
+docker run -d -p 5000:5000 \
+  -e RX_RESUME_URL="https://rxresu.me" \
+  -e RX_RESUME_API_KEY="your_api_key_here" \
+  rxresume-flask-demo
+```
+
+---
+
+## Environment Variables
+
+| Variable | Required | Description | Default |
+| :--- | :---: | :--- | :--- |
+| `RX_RESUME_URL` | Yes | Base URL of the Reactive Resume instance | `https://rxresu.me` |
+| `RX_RESUME_API_KEY` | Yes | API key generated from your Reactive Resume account settings | None |
+
+---
+
+## Local Python Setup
 
 ### 1. Install Dependencies
 
@@ -49,29 +85,3 @@ flask --app demo.app run --reload --port 5000
 ```
 
 Open your browser at `http://localhost:5000`.
-
----
-
-## Running with Docker
-
-### Using Docker Compose (Recommended)
-
-1. Build and run the containerized demo:
-
-   ```bash
-   export RX_RESUME_API_KEY="your_api_key_here"
-   docker compose -f demo/docker-compose.yml up --build
-   ```
-
-2. Open your browser at `http://localhost:5000`.
-
-### Using Docker Directly
-
-```bash
-docker build -t rxresume-flask-demo -f demo/Dockerfile .
-
-docker run -d -p 5000:5000 \
-  -e RX_RESUME_URL="https://rxresu.me" \
-  -e RX_RESUME_API_KEY="your_api_key_here" \
-  rxresume-flask-demo
-```

@@ -1,6 +1,6 @@
 # Contributing to Reactive Resume Python SDK
 
-Thank you for your interest in contributing to `rxresume-python`. This document provides instructions for setting up your development environment, adhering to code quality standards, and submitting pull requests.
+This document defines the development environment setup, code quality checks, and pull request requirements for `rxresume-python`.
 
 ---
 
@@ -41,6 +41,7 @@ A `Makefile` is provided to standardize common development workflows:
 
 | Command | Action |
 | :--- | :--- |
+| `make setup` | Install dependencies and run interactive setup wizard. |
 | `make test` | Run the complete pytest test suite. |
 | `make test-cov` | Run tests with coverage reporting. |
 | `make lint` | Run Ruff linter and Bandit security scan. |
@@ -49,6 +50,9 @@ A `Makefile` is provided to standardize common development workflows:
 | `make typecheck` | Run Mypy static type analysis. |
 | `make audit` | Run pip-audit for dependency vulnerabilities. |
 | `make check` | Run format-check, typecheck, lint, and tests in sequence. |
+| `make docs-serve` | Serve documentation web app locally on port 8000. |
+| `make demo` | Run the Flask demo web application. |
+| `make clean` | Clean up caches, build files, and temporary artifacts. |
 
 ---
 

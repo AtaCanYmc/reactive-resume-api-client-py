@@ -20,6 +20,10 @@ help: ## Show this help message
 install: ## Install development, docs, and demo dependencies
 	$(INSTALL_CMD)
 
+.PHONY: setup
+setup: install ## Install dependencies and run interactive setup wizard
+	$(RUN) rxresume setup
+
 .PHONY: test
 test: ## Run unit and integration tests
 	$(RUN) pytest

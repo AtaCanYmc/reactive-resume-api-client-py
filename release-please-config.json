@@ -9,7 +9,8 @@
       "extra-files": [
         "reactive_resume/__init__.py",
         "Formula/rxresume.rb",
-        "docs/index.html"
+        "docs/index.html",
+        "skills/reactive-resume-py/SKILL.md"
       ]
     }
   }

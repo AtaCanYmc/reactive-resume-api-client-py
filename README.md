@@ -52,6 +52,26 @@ Provides synchronous (`httpx.Client`) and asynchronous (`httpx.AsyncClient`) cli
 
 ![Architecture](assets/architecture.svg)
 
+### Repository Structure
+
+```text
+reactive-resume-api-client-py/
+├── reactive_resume/
+│   ├── api/            # Endpoint modules (resumes, cover_letters, documents, applications, agent, ai, etc.)
+│   ├── cli/            # rxresume CLI entrypoint, commands, config profiles, and formatters
+│   ├── core/           # Sync/Async httpx clients and typed exception hierarchy
+│   ├── mcp/            # FastMCP server exposing tools, resources, and prompts
+│   ├── models/         # Pydantic v2 schemas for all API entities
+│   ├── utils/          # JSON Resume interoperability helpers
+│   └── testing.py      # Offline MockRxResumeClient and AsyncMockRxResumeClient
+├── demo/               # Flask demo application with Dockerfile and docker-compose.yml
+├── bruno/              # Bruno API collection (.bru) for endpoint testing
+├── docs/               # Static web documentation UI and runnable Python examples
+├── Formula/            # Homebrew formula (rxresume.rb)
+├── skills/             # Agent skill (reactive-resume-py) for AI coding assistants
+└── tests/              # Pytest unit and integration test suite
+```
+
 ---
 
 ## Capability Matrix
@@ -108,6 +128,13 @@ pip install "rxresume-python[dev,demo,mcp]"
 ---
 
 ## Quick Start
+
+### Environment Variables
+
+| Variable | Required | Description | Default |
+| :--- | :---: | :--- | :--- |
+| `RX_RESUME_URL` | Yes | Base URL of the Reactive Resume instance | `https://rxresu.me` |
+| `RX_RESUME_API_KEY` | Yes | API key generated from your Reactive Resume account settings | None |
 
 ### Docker Fast-Path (Demo Application)
 
@@ -194,6 +221,7 @@ rxresume config set-key local_dev_key
 
 | Command | Action | Example |
 | :--- | :--- | :--- |
+| `rxresume setup` | Interactive setup wizard for CLI and MCP | `rxresume setup` |
 | `rxresume health` | Check server health, dependencies, and version | `rxresume health` |
 | `rxresume resumes list` | List resumes (table or json) | `rxresume resumes list --format table` |
 | `rxresume resumes get <id>` | View resume details | `rxresume resumes get res-123` |
