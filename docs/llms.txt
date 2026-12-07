@@ -1,0 +1,21 @@
+# rxresume-python
+
+> Type-safe Python API Client (SDK), CLI (`rxresume`), and FastMCP server for the Reactive Resume v6.1.1 API.
+
+## Key Capabilities
+- **Sync & Async Python SDK**: `RxResumeClient` and `AsyncRxResumeClient` built on `httpx` and `pydantic` v2.
+- **14 API Modules**: `system`, `resumes`, `cover_letters`, `documents`, `custom_domain`, `applications`, `files`, `career`, `statistics`, `agent`, `ai_providers`, `flags`, `ai`, `auth`.
+- **CLI (`rxresume`)**: Manage profiles (`rxresume setup`), export resumes (PDF, DOCX, MD, JSON), manage cover letters, and run the MCP server.
+- **FastMCP Server**: Expose resume inspection, tailoring, cover letter creation, and ATS checks to AI assistants.
+
+## Installation
+```bash
+pip install rxresume-python
+# With MCP server support:
+pip install "rxresume-python[mcp]"
+```
+
+## Links
+- Documentation: https://atacanymc.github.io/reactive-resume-api-client-py/
+- Repository: https://github.com/AtaCanYmc/reactive-resume-api-client-py
+- PyPI: https://pypi.org/project/rxresume-python/
