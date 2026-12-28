@@ -8,7 +8,7 @@ coverage==7.18.0
 distlib==0.4.4
 dnspython==2.9.2
 email-validator==2.4.0
-filelock==4.3.0
+filelock==4.7.0
 h11==0.16.0
 httpcore==1.0.9
 httpx==0.29.0
